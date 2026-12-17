@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-17T21:13:27Z",
+ "updated": "2026-12-17T21:31:06Z",
  "prices": {
   "BTC": {
-   "price": 46026,
-   "chg": 5.121694416773454
+   "price": 45940,
+   "chg": 4.599623362244699
   },
   "ETH": {
-   "price": 1489.47,
-   "chg": 10.343986250894597
+   "price": 1489.21,
+   "chg": 10.285673147247275
   },
   "SOL": {
-   "price": 57.89,
-   "chg": 7.5602232547194905
+   "price": 57.96,
+   "chg": 7.383625211496174
   },
   "XRP": {
-   "price": 0.78627,
-   "chg": 8.145959674906381
+   "price": 0.780758,
+   "chg": 7.365044958352053
   },
   "GOLD": {
-   "price": 3722.0,
-   "chg": 0.8781439722463258
+   "price": 3720.8,
+   "chg": 0.8456201214223746
   },
   "BRENT": {
-   "price": 87.45,
-   "chg": 3.149327671620661
+   "price": 87.52,
+   "chg": 3.2318943146968593
   },
   "SP500": {
    "price": 7196.6,
@@ -38,8 +38,8 @@
    "chg": -1.6775597001372766
   },
   "EURUSD": {
-   "price": 1.0731,
-   "chg": -0.28805054822524934
+   "price": 1.0728,
+   "chg": -0.3159264077309154
   },
   "US10Y": {
    "price": 4.971,
@@ -129,7 +129,7 @@
    "name": "Bitcoin",
    "dir": "below",
    "level": 75000,
-   "price": 46026,
+   "price": 45940,
    "unit": "$",
    "triggered": true
   },
@@ -138,7 +138,7 @@
    "name": "Bitcoin",
    "dir": "above",
    "level": 90000,
-   "price": 46026,
+   "price": 45940,
    "unit": "$",
    "triggered": false
   },
@@ -147,7 +147,7 @@
    "name": "Ethereum",
    "dir": "below",
    "level": 2300,
-   "price": 1489.47,
+   "price": 1489.21,
    "unit": "$",
    "triggered": true
   },
@@ -156,7 +156,7 @@
    "name": "Brent-Öl",
    "dir": "above",
    "level": 110,
-   "price": 87.45,
+   "price": 87.52,
    "unit": "$",
    "triggered": false
   },
@@ -165,7 +165,7 @@
    "name": "Brent-Öl",
    "dir": "below",
    "level": 95,
-   "price": 87.45,
+   "price": 87.52,
    "unit": "$",
    "triggered": true
   },
@@ -174,7 +174,7 @@
    "name": "Gold",
    "dir": "below",
    "level": 4000,
-   "price": 3722.0,
+   "price": 3720.8,
    "unit": "$",
    "triggered": true
   },
