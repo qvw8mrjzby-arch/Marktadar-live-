@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-19T18:25:55Z",
+ "updated": "2026-12-19T18:53:34Z",
  "prices": {
   "BTC": {
-   "price": 46689,
-   "chg": 1.8533461664437372
+   "price": 46861,
+   "chg": 2.456455965800258
   },
   "ETH": {
-   "price": 1538.03,
-   "chg": 2.3155449250437794
+   "price": 1543.4,
+   "chg": 2.8851203402810697
   },
   "SOL": {
-   "price": 59.49,
-   "chg": 3.3523804327415085
+   "price": 59.64,
+   "chg": 3.32302457841031
   },
   "XRP": {
-   "price": 0.78648,
-   "chg": 2.3812167901064436
+   "price": 0.788683,
+   "chg": 2.274724604247334
   },
   "GOLD": {
    "price": 3677.9,
@@ -129,7 +129,7 @@
    "name": "Bitcoin",
    "dir": "below",
    "level": 75000,
-   "price": 46689,
+   "price": 46861,
    "unit": "$",
    "triggered": true
   },
@@ -138,7 +138,7 @@
    "name": "Bitcoin",
    "dir": "above",
    "level": 90000,
-   "price": 46689,
+   "price": 46861,
    "unit": "$",
    "triggered": false
   },
@@ -147,7 +147,7 @@
    "name": "Ethereum",
    "dir": "below",
    "level": 2300,
-   "price": 1538.03,
+   "price": 1543.4,
    "unit": "$",
    "triggered": true
   },
