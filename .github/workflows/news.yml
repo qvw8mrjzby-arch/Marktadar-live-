@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: news-update
@@ -38,5 +39,20 @@ jobs:
           git add news.json market.json alerts_state.json
           if git diff --cached --quiet; then echo "Keine Änderung"; exit 0; fi
           git commit -m "News $(date -u +'%d.%m. %H:%M UTC')"
-          git pull --rebase origin main
-          git push
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 7; done
+          exit 1
+  # Taktgeber: GitHub lässt geplante Läufe (schedule) oft stundenlang ausfallen. Darum plant jeder Lauf nach einer
+  # Pause selbst den nächsten (workflow_dispatch darf das GITHUB_TOKEN auslösen). Der Zeitplan oben bleibt als Reserve
+  # und startet die Kette neu, falls sie einmal abreißt; die concurrency-Gruppe verhindert doppelte Ketten.
+  takt:
+    needs: update
+    if: ${{ always() && github.event_name != 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Nächsten Lauf in 25 Minuten planen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 1500
+          gh workflow run news.yml --repo "$GITHUB_REPOSITORY" --ref main

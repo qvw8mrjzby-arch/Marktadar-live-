@@ -23,9 +23,30 @@ async function getJSON(name){
   }
   return null;
 }
+/* Systemzentrale (Repo Visual-Netz-): Ampel über alle Projekte – Edge Lab, Marktradar, Gehirn, FitTrack */
+let SYS = null;
+async function loadSys(){
+  try{ const r = await fetch("https://raw.githubusercontent.com/qvw8mrjzby-arch/Visual-Netz-/HEAD/system/status.json?t=" + Math.floor(Date.now()/600000), {cache:"no-store"}); if(r.ok) SYS = await r.json(); }catch(e){}
+}
 async function loadAll(){
-  const [m, n, k] = await Promise.all([getJSON("market.json"), getJSON("news.json"), getJSON("jarvis.json")]);
+  const [m, n, k] = await Promise.all([getJSON("market.json"), getJSON("news.json"), getJSON("jarvis.json"), loadSys()]);
   if(m) MARKET = m; if(n) NEWS = n; if(k) KNOW = k;
+}
+const AMPEL = {ok:"alles in Ordnung", warnung:"mit Warnungen", fehler:"mit Fehlern", unbekannt:"unklar"};
+function sysText(){
+  if(!SYS || !SYS.projekte) return "Die Systemzentrale erreiche ich gerade nicht.";
+  const alter = Math.round((Date.now() - Date.parse(SYS.erstellt)) / 60000);
+  let t = `Systemcheck von vor ${alter < 90 ? alter + " Minuten" : Math.round(alter/60) + " Stunden"}: insgesamt ${AMPEL[SYS.gesamt] || SYS.gesamt}. `;
+  t += SYS.projekte.map(p => `${p.name}: ${AMPEL[p.ampel] || p.ampel}`).join(". ") + ".";
+  const h = (SYS.hinweise || []).slice(0, 3);
+  if(h.length) t += " Achtung: " + h.join(". ") + ".";
+  return t;
+}
+function dataAge(){
+  const ts = [NEWS && (NEWS.updated || NEWS.generated), MARKET && (MARKET.updated || MARKET.generated)].filter(Boolean).map(Date.parse).filter(x => !isNaN(x));
+  if(!ts.length) return "Wann meine Daten zuletzt kamen, weiß ich gerade nicht.";
+  const min = Math.round((Date.now() - Math.max(...ts)) / 60000);
+  return min < 90 ? `Meine Marktdaten sind ${min} Minuten alt.` : `Meine Marktdaten sind ${Math.round(min/60)} Stunden alt – die Aktualisierung hängt gerade etwas.`;
 }
 loadAll(); setInterval(loadAll, 10*60*1000);
 
@@ -283,6 +304,9 @@ const INTENTS = [
       return e[1] + (a ? offer("Soll ich Ihnen den aktuellen Stand sagen?", ()=>{ mem.topic = {type:"asset", key:a.k}; return priceLine(a); }) : ""); }},
   // --- Beratung ablehnen, aber helfen ---
   {t:q=>has(q,/soll ich .*(kaufen|verkaufen|investieren|einsteigen|aussteigen|shorten)|lohnt (es )?sich|kaufen oder verkaufen|was soll ich kaufen|investier|guter einstieg|jetzt einsteigen/), r:q=>{ const a = findAssets(q)[0]; return "Kauf- oder Verkaufsempfehlungen gebe ich nicht, das ist Ihre Entscheidung." + (a ? " Ich kann Ihnen aber die Fakten sagen. " + priceLine(a) : " Ich kann Ihnen aber Kurse, Stimmung und Lage nennen."); }},
+  // --- Systemzentrale ---
+  {t:q=>has(q,/systemstatus|system ?check|status (der|meiner|aller) (projekte|systeme|apps)|wie laufen meine (projekte|systeme|apps)|lauft alles|läuft alles|projekte status|alle systeme/), r:()=> sysText()},
+  {t:q=>has(q,/wie (alt|aktuell|frisch) (sind )?(deine|die) (daten|news|kurse)|wann (kamen|kam) (die|deine) (daten|news)/), r:()=> dataAge()},
   // --- Markt ---
   {t:q=>has(q,/warum|wieso|weshalb|woran liegt/) && mem.topic, r:()=>{
       const tp = mem.topic;
