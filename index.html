@@ -258,6 +258,12 @@ body.gf .voice>*{pointer-events:auto}
 .v-mic{order:2}
 .v-mic[data-on="1"]{border-width:2px;animation:micOn 2.4s ease-in-out infinite}
 @keyframes micOn{50%{box-shadow:0 0 40px 0 var(--v-c)}}
+/* Jarvis-Reaktor: animierter Ring um das Mikro (Zustand idle/listen/speak) + Antwort Wort für Wort */
+.v-mic{position:relative;overflow:visible}
+.v-reactor{position:absolute;left:50%;top:50%;width:176px;height:176px;margin:-88px 0 0 -88px;pointer-events:none;z-index:-1}
+.v-cap .w{opacity:0;filter:blur(4px);display:inline-block;transform:translateY(3px);transition:opacity .35s ease,filter .35s ease,transform .35s ease;white-space:pre}
+.v-cap .w.on{opacity:1;filter:none;transform:none}
+@media (prefers-reduced-motion:reduce){.v-cap .w{opacity:1;filter:none;transform:none;transition:none}}
 body.gf .detail{transition:opacity .4s ease}
 body.gf.vtalk .detail{opacity:0;pointer-events:none}
 .v-type input{flex:1;min-width:0;font:15px var(--font-body);color:var(--fg);background:rgba(12,18,32,.8);border:1px solid var(--line);border-radius:999px;padding:9px 14px}
@@ -1783,7 +1789,7 @@ load(); setInterval(load, 10*60*1000);
   document.addEventListener("keydown", e=>{ if(e.key==="Escape" && document.body.classList.contains("gf")) set(false); });
 })();
 </script>
-<script src="jarvis.js?v=2"></script>
+<script src="jarvis.js?v=3"></script>
 <script>
 /* ---------- Stimme: Portal + Sprachsteuerung (läuft komplett im Browser, ohne Konto) ---------- */
 (function(){
@@ -1796,6 +1802,53 @@ const form = document.getElementById("vType"), input = document.getElementById("
 const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let state = "idle", open = 0, openTarget = 0, pulse = 0, W = 0, H = 0, dpr = 1;
+
+/* ----- Jarvis-Reaktor um das Mikro ----- */
+const reactor = document.createElement("canvas"); reactor.className = "v-reactor"; reactor.setAttribute("aria-hidden","true"); mic.prepend(reactor);
+const rctx = reactor.getContext("2d"); let rLevel = 0, rSpin = 0, rLast = 0;
+function drawReactor(now){
+  requestAnimationFrame(drawReactor);
+  if(!document.body.classList.contains("gf")) return;
+  const d = Math.min(window.devicePixelRatio||1, 2), S = 176;
+  if(reactor.width !== S*d){ reactor.width = reactor.height = S*d; }
+  const T = now/1000, dt = Math.min(0.05, (now - rLast)/1000 || 0.016); rLast = now;
+  const col = window.__lageCol || [124,92,235], c = a => `rgba(${col},${a})`;
+  const target = state === "speak" ? 0.55 + 0.45*pulse : state === "listen" ? 0.45 + 0.12*Math.sin(T*3) : 0.12 + 0.05*Math.sin(T*1.3);
+  rLevel += (target - rLevel) * 0.18;
+  rSpin += dt * (state === "speak" ? 1.6 : state === "listen" ? 2.4 : 0.35);
+  rctx.setTransform(d,0,0,d,0,0); rctx.clearRect(0,0,S,S);
+  const m = S/2; rctx.globalCompositeOperation = "lighter"; rctx.lineCap = "round";
+  if(reduced){ rctx.strokeStyle = c(0.5); rctx.lineWidth = 2; rctx.beginPath(); rctx.arc(m,m,40,0,6.283); rctx.stroke(); return; }
+  // weicher Schein
+  const g = rctx.createRadialGradient(m,m,30,m,m,86); g.addColorStop(0,c(0.28*rLevel)); g.addColorStop(1,c(0));
+  rctx.fillStyle = g; rctx.beginPath(); rctx.arc(m,m,86,0,6.283); rctx.fill();
+  // innerer Ring: Frequenzbalken
+  const N = 48;
+  for(let k=0;k<N;k++){
+    const a = k/N*6.283 + rSpin*0.3;
+    const wob = state === "speak" ? (0.5+0.5*Math.sin(T*11 + k*0.9)) * (0.6+0.4*Math.sin(T*4.3 + k*2.1)) : 0.5+0.5*Math.sin(T*2 + k*0.5);
+    const len = 3 + 16*rLevel*wob;
+    rctx.strokeStyle = c(0.35 + 0.5*rLevel); rctx.lineWidth = 2;
+    rctx.beginPath(); rctx.moveTo(m+Math.cos(a)*38, m+Math.sin(a)*38); rctx.lineTo(m+Math.cos(a)*(38+len), m+Math.sin(a)*(38+len)); rctx.stroke();
+  }
+  // äußere Segmente, die sich drehen (Reaktor)
+  rctx.lineWidth = 2.2;
+  for(let k=0;k<3;k++){
+    const a0 = rSpin*(k%2 ? -1 : 1) + k*2.094;
+    rctx.strokeStyle = c(0.25 + 0.45*rLevel);
+    rctx.beginPath(); rctx.arc(m,m,66 + k*0.5,a0,a0+1.15); rctx.stroke();
+  }
+  // Zuhören: Radar-Strahl
+  if(state === "listen"){
+    const a = rSpin*1.4, sw = rctx.createConicGradient ? rctx.createConicGradient(a, m, m) : null;
+    if(sw){ sw.addColorStop(0,c(0.35)); sw.addColorStop(0.12,c(0)); sw.addColorStop(1,c(0)); rctx.fillStyle = sw; rctx.beginPath(); rctx.arc(m,m,72,0,6.283); rctx.arc(m,m,36,0,6.283,true); rctx.fill(); }
+  }
+  // Funken beim Sprechen
+  if(state === "speak" && pulse > 0.6){
+    for(let k=0;k<3;k++){ const a = Math.random()*6.283, r = 60 + Math.random()*22; rctx.fillStyle = c(0.8); rctx.beginPath(); rctx.arc(m+Math.cos(a)*r, m+Math.sin(a)*r, 1.4, 0, 6.283); rctx.fill(); }
+  }
+}
+requestAnimationFrame(drawReactor);
 
 /* ----- Portal zeichnen ----- */
 function size(){
@@ -1903,9 +1956,21 @@ let sayId = 0;
 function speakable(t){
   return t.replace(/S ?& ?P/g, "S und P").replace(/&/g, " und ").replace(/\s+·\s+/g, ", ").replace(/≈\s*/g, "etwa ").replace(/\s+\/\s+/g, " und ");
 }
+/* Antwort Wort für Wort einblenden, ungefähr im Sprechtempo */
+let wordTimer = null;
+function showWords(text){
+  clearInterval(wordTimer);
+  const words = String(text).split(/(\s+)/).filter(Boolean);
+  cap.innerHTML = (lastQ ? `<span class="q">„${esc(lastQ)}“</span>` : "") + words.map(w => /^\s+$/.test(w) ? w : `<span class="w">${esc(w)}</span>`).join("");
+  const spans = [...cap.querySelectorAll(".w")]; let i = 0;
+  if(reduced || !window.speechSynthesis){ spans.forEach(x => x.classList.add("on")); return; }
+  const ms = 340 / ((window.Jarvis && Jarvis.rate) || 0.94);
+  const step = () => { if(i < spans.length){ spans[i++].classList.add("on"); cap.scrollTop = cap.scrollHeight; } else clearInterval(wordTimer); };
+  step(); wordTimer = setInterval(step, ms);
+}
 function say(text){
-  cap.innerHTML = (lastQ ? `<span class="q">„${esc(lastQ)}“</span>` : "") + esc(text);
-  const done = () => { setState("idle"); window.dispatchEvent(new Event("jarvis:spoken")); };
+  showWords(text);
+  const done = () => { clearInterval(wordTimer); cap.querySelectorAll(".w").forEach(x => x.classList.add("on")); setState("idle"); window.dispatchEvent(new Event("jarvis:spoken")); };
   if(!window.speechSynthesis){ done(); return; }
   speechSynthesis.cancel();
   const id = ++sayId;
