@@ -1,49 +1,49 @@
 {
- "updated": "2026-12-29T14:00:03Z",
+ "updated": "2026-12-29T18:00:22Z",
  "prices": {
   "BTC": {
-   "price": 48258,
-   "chg": -0.657799199885567
+   "price": 48025,
+   "chg": -1.1021742168714332
   },
   "ETH": {
-   "price": 1547.25,
-   "chg": 0.3655987433198889
+   "price": 1533.52,
+   "chg": -0.5858744430283399
   },
   "SOL": {
-   "price": 59.51,
-   "chg": 0.7901076279603023
+   "price": 59.13,
+   "chg": 0.04046913254753203
   },
   "XRP": {
-   "price": 0.752513,
-   "chg": -1.7840742998170376
+   "price": 0.747169,
+   "chg": -1.717707562376549
   },
   "GOLD": {
-   "price": 3604.5,
-   "chg": -0.38965345713811717
+   "price": 3562.3,
+   "chg": -1.5558503288564562
   },
   "BRENT": {
-   "price": 87.89,
-   "chg": -3.044677330391621
+   "price": 87.51,
+   "chg": -3.463872035300608
   },
   "SP500": {
-   "price": 7418.97,
-   "chg": 1.6112132994947626
+   "price": 7390.12,
+   "chg": 0.5573426078626653
   },
   "NASDAQ": {
-   "price": 25090.63,
-   "chg": 0.8134383470386419
+   "price": 24967.906,
+   "chg": -0.19735958505481266
   },
   "DAX": {
-   "price": 26461.27,
-   "chg": 3.9128006886346878
+   "price": 26493.64,
+   "chg": 4.0399169365808785
   },
   "EURUSD": {
-   "price": 1.0672,
-   "chg": -0.28963841913483
+   "price": 1.0637,
+   "chg": -0.6166495375128367
   },
   "US10Y": {
-   "price": 5.064,
-   "chg": 1.0576731191378919
+   "price": 5.062,
+   "chg": 1.017760925962885
   }
  },
  "price_errors": [],
@@ -86,7 +86,7 @@
    "source": "alternative.me"
   },
   "stocks": {
-   "value": 53,
+   "value": 50,
    "label": "Neutral",
    "history": [
     30,
@@ -116,9 +116,9 @@
     49,
     52,
     52,
-    53,
-    53,
-    53
+    51,
+    50,
+    50
    ],
    "source": "CNN"
   }
@@ -129,7 +129,7 @@
    "name": "Bitcoin",
    "dir": "below",
    "level": 75000,
-   "price": 48258,
+   "price": 48025,
    "unit": "$",
    "triggered": true
   },
@@ -138,7 +138,7 @@
    "name": "Bitcoin",
    "dir": "above",
    "level": 90000,
-   "price": 48258,
+   "price": 48025,
    "unit": "$",
    "triggered": false
   },
@@ -147,7 +147,7 @@
    "name": "Ethereum",
    "dir": "below",
    "level": 2300,
-   "price": 1547.25,
+   "price": 1533.52,
    "unit": "$",
    "triggered": true
   },
@@ -156,7 +156,7 @@
    "name": "Brent-Öl",
    "dir": "above",
    "level": 110,
-   "price": 87.89,
+   "price": 87.51,
    "unit": "$",
    "triggered": false
   },
@@ -165,7 +165,7 @@
    "name": "Brent-Öl",
    "dir": "below",
    "level": 95,
-   "price": 87.89,
+   "price": 87.51,
    "unit": "$",
    "triggered": true
   },
@@ -174,7 +174,7 @@
    "name": "Gold",
    "dir": "below",
    "level": 4000,
-   "price": 3604.5,
+   "price": 3562.3,
    "unit": "$",
    "triggered": true
   },
@@ -183,7 +183,7 @@
    "name": "US-Rendite 10J",
    "dir": "above",
    "level": 5.4,
-   "price": 5.064,
+   "price": 5.062,
    "unit": "%",
    "triggered": false
   }
