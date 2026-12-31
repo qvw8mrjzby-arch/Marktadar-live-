@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-31T07:26:50Z",
+ "updated": "2026-12-31T10:55:15Z",
  "prices": {
   "BTC": {
-   "price": 50967,
-   "chg": 5.032312305817902
+   "price": 50875,
+   "chg": 4.340209598579307
   },
   "ETH": {
-   "price": 1641.96,
-   "chg": 4.701224726983869
+   "price": 1631.89,
+   "chg": 3.387156324944815
   },
   "SOL": {
-   "price": 60.96,
-   "chg": 1.7517579903354845
+   "price": 60.72,
+   "chg": 0.5648226199518063
   },
   "XRP": {
-   "price": 0.763222,
-   "chg": 1.1823299294130265
+   "price": 0.754218,
+   "chg": -0.3347138817129965
   },
   "GOLD": {
-   "price": 3581.4,
-   "chg": -0.6022591657183995
+   "price": 3574.9,
+   "chg": -0.7826593766478762
   },
   "BRENT": {
-   "price": 87.86,
-   "chg": -2.5402107598447077
+   "price": 88.9,
+   "chg": -1.386577925679422
   },
   "SP500": {
    "price": 7331.44,
@@ -38,8 +38,8 @@
    "chg": 3.0949351552353788
   },
   "EURUSD": {
-   "price": 1.0588,
-   "chg": -1.0282295756216198
+   "price": 1.0598,
+   "chg": -0.9347541596560149
   },
   "US10Y": {
    "price": 5.056,
@@ -129,7 +129,7 @@
    "name": "Bitcoin",
    "dir": "below",
    "level": 75000,
-   "price": 50967,
+   "price": 50875,
    "unit": "$",
    "triggered": true
   },
@@ -138,7 +138,7 @@
    "name": "Bitcoin",
    "dir": "above",
    "level": 90000,
-   "price": 50967,
+   "price": 50875,
    "unit": "$",
    "triggered": false
   },
@@ -147,7 +147,7 @@
    "name": "Ethereum",
    "dir": "below",
    "level": 2300,
-   "price": 1641.96,
+   "price": 1631.89,
    "unit": "$",
    "triggered": true
   },
@@ -156,7 +156,7 @@
    "name": "Brent-Öl",
    "dir": "above",
    "level": 110,
-   "price": 87.86,
+   "price": 88.9,
    "unit": "$",
    "triggered": false
   },
@@ -165,7 +165,7 @@
    "name": "Brent-Öl",
    "dir": "below",
    "level": 95,
-   "price": 87.86,
+   "price": 88.9,
    "unit": "$",
    "triggered": true
   },
@@ -174,7 +174,7 @@
    "name": "Gold",
    "dir": "below",
    "level": 4000,
-   "price": 3581.4,
+   "price": 3574.9,
    "unit": "$",
    "triggered": true
   },
