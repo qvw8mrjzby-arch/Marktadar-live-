@@ -1,21 +1,21 @@
 {
- "updated": "2027-01-01T23:37:29Z",
+ "updated": "2027-01-02T01:42:51Z",
  "prices": {
   "BTC": {
-   "price": 47169,
-   "chg": -4.11344174582688
+   "price": 47195,
+   "chg": -3.9496175412754466
   },
   "ETH": {
-   "price": 1543.55,
-   "chg": -3.2470282593127946
+   "price": 1549.62,
+   "chg": -2.3788064921536853
   },
   "SOL": {
-   "price": 58.41,
-   "chg": -2.034174363953731
+   "price": 58.17,
+   "chg": -2.229226815845737
   },
   "XRP": {
-   "price": 0.726862,
-   "chg": -1.535799801861995
+   "price": 0.721719,
+   "chg": -2.160472356167597
   },
   "GOLD": {
    "price": 3588.9,
@@ -49,10 +49,9 @@
  "price_errors": [],
  "fng": {
   "crypto": {
-   "value": 19,
+   "value": 12,
    "label": "Extreme Angst",
    "history": [
-    13,
     6,
     9,
     8,
@@ -81,7 +80,8 @@
     12,
     10,
     19,
-    19
+    19,
+    12
    ],
    "source": "alternative.me"
   },
@@ -129,7 +129,7 @@
    "name": "Bitcoin",
    "dir": "below",
    "level": 75000,
-   "price": 47169,
+   "price": 47195,
    "unit": "$",
    "triggered": true
   },
@@ -138,7 +138,7 @@
    "name": "Bitcoin",
    "dir": "above",
    "level": 90000,
-   "price": 47169,
+   "price": 47195,
    "unit": "$",
    "triggered": false
   },
@@ -147,7 +147,7 @@
    "name": "Ethereum",
    "dir": "below",
    "level": 2300,
-   "price": 1543.55,
+   "price": 1549.62,
    "unit": "$",
    "triggered": true
   },
